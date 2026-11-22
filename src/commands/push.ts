@@ -125,6 +125,7 @@ async function pushSingle(
       for (const localPath of extractLocalPaths(body)) {
         const img = readImageAsBase64(dirPath, localPath);
         if (img) images.push({ localPath, ...img });
+        else console.warn(`   ⚠️画像を読み込めないためスキップしました: ${localPath}`);
       }
 
       // base64合計サイズで判定（3MB以上 → 個別アップロード）
@@ -250,7 +251,7 @@ async function pushSingle(
     const thumbImg = readImageAsBase64(dirPath, meta.thumbnail);
     if (thumbImg) {
       payload.thumbnail = { data: thumbImg.data, mimeType: thumbImg.mimeType };
-    }
+    } else console.warn(`   ⚠️画像を読み込めないためスキップしました: ${meta.thumbnail}`);
   }
 
   // 単一 icon（絵文字 / 画像 / クリア）。manifest の画像 path は base64 にして送信、
@@ -265,7 +266,7 @@ async function pushSingle(
       const iconImg = readImageAsBase64(dirPath, manifestIcon.path);
       if (iconImg) {
         payload.icon = { type: 'image', data: iconImg.data, mimeType: iconImg.mimeType };
-      }
+      } else console.warn(`   ⚠️画像を読み込めないためスキップしました: ${manifestIcon.path}`);
     } else {
       payload.icon = manifestIcon;
     }

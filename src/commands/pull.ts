@@ -14,7 +14,7 @@ import {
 } from '../lib/api.js';
 import { formatPulledTableCell } from '../lib/table-csv.js';
 import type { ContentSummary } from '../lib/api.js';
-import { computeFileHash, readMarkdown, saveImage, writeMarkdown } from '../lib/files.js';
+import { computeFileHash, readMarkdown, resolveImagePath, saveImage, writeMarkdown } from '../lib/files.js';
 import {
   buildMetaFromEntry,
   getBodyPath,
@@ -213,6 +213,12 @@ async function pullSingleInner(entry: ScanEntry, isPreview: boolean, projectRoot
   let skipped = 0;
 
   for (const img of result.images) {
+    try {
+      resolveImagePath(dirPath, img.localPath);
+    } catch {
+      console.warn(`   ⚠️画像パスが安全でないためスキップしました: ${img.localPath}`);
+      continue;
+    }
     const localHash = computeFileHash(dirPath, img.localPath);
     if (localHash && localHash === img.hash) {
       skipped++;
