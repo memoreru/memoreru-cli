@@ -259,7 +259,6 @@ export interface UpsertInput {
     name?: string | null;
   } | null;
   persons?: string[];
-  sources?: string;
   language?: string;
   systemType?: string;
   customOrder?: number;
@@ -287,7 +286,7 @@ export const UPSERT_REQUEST_KEYS = [
   'contentId', 'contentType', 'title', 'scope', 'body', 'images', 'csvData', 'columnIds',
   'columnTypes', 'columnSettings', 'deleteColumnIds', 'rowIds', 'rowVersions', 'matchColumn',
   'settings', 'description', 'descriptionExpanded', 'category', 'label', 'tags', 'slug',
-  'thumbnail', 'icon', 'datetime', 'location', 'persons', 'sources', 'language', 'systemType',
+  'thumbnail', 'icon', 'datetime', 'location', 'persons', 'language', 'systemType',
   'customOrder', 'teamId', 'parentContentId', 'templateGroupTenantId', 'templateGroupId',
   'publishStatus', 'scheduledAt', 'expiresAt', 'isSuspended', 'isArchived', 'discovery',
   'accessLevel', 'canEmbed', 'canAiCrawl', 'hasPassword', 'isPinned', 'isLocked', 'autoSummary',
@@ -610,21 +609,39 @@ export interface ContentSummary {
   scope: string;
 }
 
+async function listAllContents(path: string): Promise<ContentSummary[]> {
+  const items: ContentSummary[] = [];
+  const seenCursors = new Set<string>();
+  let cursor: string | null = null;
+  while (true) {
+    const separator = path.includes('?') ? '&' : '?';
+    const query = new URLSearchParams({ limit: '100' });
+    if (cursor) query.set('cursor', cursor);
+    const response = await request<Record<string, unknown>>('GET', `${path}${separator}${query}`);
+    const data = response.data as ContentSummary[] | undefined;
+    const pagination = response.pagination as
+      | { hasMore?: boolean; nextCursor?: string | null }
+      | undefined;
+    items.push(...(data ?? []));
+    if (!pagination?.hasMore) return items;
+    const nextCursor = pagination.nextCursor;
+    if (!nextCursor || seenCursors.has(nextCursor)) {
+      throw new Error('Invalid or repeated content list cursor');
+    }
+    seenCursors.add(nextCursor);
+    cursor = nextCursor;
+  }
+}
+
 export async function listChildren(folderId: string): Promise<ContentSummary[]> {
-  const res = await request<Record<string, unknown>>(
-    'GET',
-    `/api/v1/contents?parentContentId=${folderId}&limit=100`,
-  );
-  // 公開 API list レスポンスは `data` が item 配列。
-  return ((res as Record<string, unknown>).data as ContentSummary[]) ?? [];
+  const params = new URLSearchParams({ parentContentId: folderId });
+  return listAllContents(`/api/v1/contents?${params}`);
 }
 
 export async function listRootContents(mineOnly: boolean): Promise<ContentSummary[]> {
-  const params = mineOnly
-    ? 'scope=all&limit=100&createdByMe=true'
-    : 'scope=all&limit=100';
-  const res = await request<Record<string, unknown>>('GET', `/api/v1/contents?${params}`);
-  return ((res as Record<string, unknown>).data as ContentSummary[]) ?? [];
+  const params = new URLSearchParams({ scope: 'all' });
+  if (mineOnly) params.set('createdByMe', 'true');
+  return listAllContents(`/api/v1/contents?${params}`);
 }
 
 export async function getTenantInfo(): Promise<{

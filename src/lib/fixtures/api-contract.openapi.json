@@ -195,301 +195,6 @@
         ],
         "additionalProperties": false
       },
-      "ContentListItem": {
-        "type": "object",
-        "properties": {
-          "contentId": {
-            "type": "string",
-            "description": "Content ID"
-          },
-          "title": {
-            "type": "string",
-            "description": "Title"
-          },
-          "description": {
-            "type": "string",
-            "description": "Description"
-          },
-          "contentType": {
-            "type": "string",
-            "description": "Content type (folder / page / table / slide / view / graph / dashboard / screen / report / workflow)"
-          },
-          "label": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Label"
-          },
-          "documentType": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Document sub-type (page / slide)"
-          },
-          "tableType": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Table sub-type"
-          },
-          "folderType": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Folder sub-type"
-          },
-          "icon": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "type": {
-                "type": "string",
-                "description": "Icon type: emoji or image"
-              },
-              "emoji": {
-                "type": "string",
-                "description": "Emoji glyph (type=emoji)"
-              },
-              "url": {
-                "type": "string",
-                "description": "Image URL (type=image)"
-              }
-            },
-            "required": [
-              "type"
-            ],
-            "description": "Icon (emoji or image)"
-          },
-          "category": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "Category ID"
-              },
-              "key": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Category key"
-              },
-              "slug": {
-                "type": "string",
-                "description": "Category slug"
-              },
-              "name": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Category name"
-              },
-              "emoji": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Category emoji"
-              },
-              "color": {
-                "type": "string",
-                "description": "Category color"
-              }
-            },
-            "required": [
-              "id",
-              "name"
-            ],
-            "description": "Category object"
-          },
-          "categoryName": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Category name (flattened)"
-          },
-          "categoryEmoji": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Category emoji (flattened)"
-          },
-          "creator": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "description": "Creator user ID"
-              },
-              "name": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Creator display name"
-              },
-              "image": {
-                "type": "string",
-                "description": "Creator avatar (raw)"
-              },
-              "avatarUrl": {
-                "type": "string",
-                "description": "Creator avatar URL"
-              }
-            },
-            "required": [
-              "name"
-            ],
-            "description": "Creator"
-          },
-          "createdBy": {
-            "type": "string",
-            "description": "Creator user ID"
-          },
-          "createdAt": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time",
-            "description": "Created timestamp (ISO 8601)"
-          },
-          "updatedAt": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time",
-            "description": "Updated timestamp (ISO 8601)"
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Tag names"
-          },
-          "scope": {
-            "type": "string",
-            "description": "Visibility scope (public / private / team)"
-          },
-          "visibility": {
-            "type": "string",
-            "description": "Visibility state"
-          },
-          "status": {
-            "type": "string",
-            "description": "Publish status"
-          },
-          "stats": {
-            "type": "object",
-            "properties": {
-              "viewCount": {
-                "type": "number",
-                "description": "View count"
-              },
-              "likeCount": {
-                "type": "number",
-                "description": "Like count"
-              },
-              "commentCount": {
-                "type": "number",
-                "description": "Comment count"
-              },
-              "repostCount": {
-                "type": "number",
-                "description": "Repost count"
-              },
-              "bookmarkCount": {
-                "type": "number",
-                "description": "Bookmark count"
-              }
-            },
-            "required": [
-              "viewCount",
-              "likeCount",
-              "commentCount"
-            ],
-            "description": "Engagement stats"
-          },
-          "parentContentId": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Parent folder ID"
-          },
-          "isBookmarked": {
-            "type": "boolean",
-            "description": "Whether bookmarked by the caller"
-          },
-          "isPinned": {
-            "type": "boolean",
-            "description": "Whether pinned"
-          },
-          "isArchived": {
-            "type": "boolean",
-            "description": "Whether archived"
-          },
-          "isSuspended": {
-            "type": "boolean",
-            "description": "Whether suspended"
-          },
-          "expiresAt": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time",
-            "description": "Expiration timestamp (ISO 8601)"
-          },
-          "thumbnailUrl": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Thumbnail URL"
-          },
-          "bookmarkId": {
-            "type": "string",
-            "description": "Bookmark ID (bookmark list only)"
-          }
-        },
-        "required": [
-          "contentId",
-          "title",
-          "contentType",
-          "label",
-          "documentType",
-          "tableType",
-          "folderType",
-          "icon",
-          "category",
-          "categoryName",
-          "categoryEmoji",
-          "creator",
-          "createdBy",
-          "createdAt",
-          "updatedAt",
-          "scope",
-          "stats",
-          "parentContentId",
-          "expiresAt",
-          "thumbnailUrl"
-        ]
-      },
       "Extension": {
         "type": "object",
         "properties": {
@@ -671,204 +376,6 @@
           "version"
         ]
       },
-      "TableColumn": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Column definition ID"
-          },
-          "columnId": {
-            "type": "string",
-            "description": "Column ID (stable, referenced by view/graph)"
-          },
-          "apiColumnKey": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Public API column key"
-          },
-          "apiColumnName": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Public variable name"
-          },
-          "displayName": {
-            "type": "string",
-            "description": "Column name"
-          },
-          "columnType": {
-            "type": "string",
-            "enum": [
-              "mirror",
-              "string",
-              "number",
-              "checkbox",
-              "select",
-              "radio",
-              "multi_select",
-              "yearmonth",
-              "date",
-              "datetime",
-              "markdown",
-              "rich_text",
-              "formula",
-              "rollup",
-              "rating",
-              "progress",
-              "url",
-              "location",
-              "image",
-              "audio",
-              "video",
-              "file",
-              "user_select",
-              "team_select",
-              "dept_select",
-              "sub_table",
-              "html",
-              "json",
-              "auto_number",
-              "drawing",
-              "button"
-            ],
-            "description": "Column type (see column type catalog)"
-          },
-          "description": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "isRequired": {
-            "type": "boolean"
-          },
-          "isReadOnly": {
-            "type": "boolean"
-          },
-          "maxLength": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "isArchived": {
-            "type": "boolean"
-          },
-          "gridOrder": {
-            "type": "number"
-          },
-          "gridVisible": {
-            "type": "boolean"
-          },
-          "rowEditOrder": {
-            "type": "number"
-          },
-          "rowEditVisible": {
-            "type": "boolean"
-          },
-          "filterOrder": {
-            "type": "number"
-          },
-          "filterVisible": {
-            "type": "boolean"
-          },
-          "relationOrder": {
-            "type": "number"
-          },
-          "relationVisible": {
-            "type": "boolean"
-          },
-          "historyOrder": {
-            "type": "number"
-          },
-          "historyVisible": {
-            "type": "boolean"
-          },
-          "optionSource": {
-            "type": "string",
-            "enum": [
-              "manual",
-              "table"
-            ]
-          },
-          "referenceTableId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "referenceColumnId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "selectOptions": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {}
-          },
-          "rollupConfig": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {},
-            "additionalProperties": {}
-          },
-          "calculationConfig": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {},
-            "additionalProperties": {}
-          },
-          "settings": {
-            "type": "object",
-            "properties": {},
-            "additionalProperties": {}
-          }
-        },
-        "required": [
-          "id",
-          "columnId",
-          "apiColumnKey",
-          "apiColumnName",
-          "displayName",
-          "columnType",
-          "description",
-          "isRequired",
-          "isReadOnly",
-          "maxLength",
-          "isArchived",
-          "gridOrder",
-          "gridVisible",
-          "rowEditOrder",
-          "rowEditVisible",
-          "filterOrder",
-          "filterVisible",
-          "relationOrder",
-          "relationVisible",
-          "historyOrder",
-          "historyVisible",
-          "optionSource",
-          "referenceTableId",
-          "referenceColumnId",
-          "selectOptions",
-          "rollupConfig",
-          "calculationConfig",
-          "settings"
-        ],
-        "additionalProperties": false,
-        "description": "Column definition"
-      },
       "ColumnsResponse": {
         "type": "object",
         "properties": {
@@ -889,7 +396,749 @@
               "columns": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/TableColumn"
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "columnId": {
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "type": "string"
+                    },
+                    "columnType": {
+                      "type": "string",
+                      "enum": [
+                        "mirror",
+                        "string",
+                        "number",
+                        "checkbox",
+                        "select",
+                        "radio",
+                        "multi_select",
+                        "yearmonth",
+                        "date",
+                        "datetime",
+                        "markdown",
+                        "rich_text",
+                        "formula",
+                        "rollup",
+                        "rating",
+                        "progress",
+                        "url",
+                        "location",
+                        "image",
+                        "audio",
+                        "video",
+                        "file",
+                        "user_select",
+                        "team_select",
+                        "dept_select",
+                        "sub_table",
+                        "html",
+                        "json",
+                        "auto_number",
+                        "drawing",
+                        "button"
+                      ]
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "isRequired": {
+                      "type": "boolean"
+                    },
+                    "isReadOnly": {
+                      "type": "boolean"
+                    },
+                    "maxLength": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "isArchived": {
+                      "type": "boolean"
+                    },
+                    "gridOrder": {
+                      "type": "number"
+                    },
+                    "gridVisible": {
+                      "type": "boolean"
+                    },
+                    "rowEditOrder": {
+                      "type": "number"
+                    },
+                    "rowEditVisible": {
+                      "type": "boolean"
+                    },
+                    "filterOrder": {
+                      "type": "number"
+                    },
+                    "filterVisible": {
+                      "type": "boolean"
+                    },
+                    "relationOrder": {
+                      "type": "number"
+                    },
+                    "relationVisible": {
+                      "type": "boolean"
+                    },
+                    "historyOrder": {
+                      "type": "number"
+                    },
+                    "historyVisible": {
+                      "type": "boolean"
+                    },
+                    "optionSource": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "table"
+                      ]
+                    },
+                    "referenceTableId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "referenceColumnId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "selectOptions": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "order": {
+                            "type": "number"
+                          },
+                          "badgeColor": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "isDisabled": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "order",
+                          "badgeColor",
+                          "description",
+                          "isDisabled"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "rollupConfig": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "childTableId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "parentKeyColumn": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "aggregateField": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "aggregationType": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "childTableId",
+                        "parentKeyColumn",
+                        "aggregateField",
+                        "aggregationType"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "calculationConfig": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "formula": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "resultType": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sparklineConfig": {}
+                      },
+                      "required": [
+                        "formula",
+                        "resultType"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "settings": {
+                      "type": "object",
+                      "properties": {
+                        "inputs": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "defaultValue": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "placeholder": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "helpText": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "allowBulkUpdate": {
+                              "type": "boolean"
+                            },
+                            "copyByDefault": {
+                              "type": "boolean"
+                            },
+                            "nullable": {
+                              "type": "boolean"
+                            },
+                            "datetimeStep": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "defaultValue",
+                            "placeholder",
+                            "helpText",
+                            "allowBulkUpdate",
+                            "copyByDefault",
+                            "nullable",
+                            "datetimeStep"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "validations": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "minValue": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "maxValue": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "uniqueValue": {
+                              "type": "boolean"
+                            },
+                            "regexPattern": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "regexMessage": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "validateEmail": {
+                              "type": "boolean"
+                            },
+                            "duplicateMessage": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "step": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "minValue",
+                            "maxValue",
+                            "uniqueValue",
+                            "regexPattern",
+                            "regexMessage",
+                            "validateEmail",
+                            "duplicateMessage",
+                            "step"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "formats": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "decimalPlaces": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "numberFormat": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "unitLabel": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "unitPosition": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "prefix",
+                                "suffix",
+                                null
+                              ]
+                            },
+                            "roundingType": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "dateFormat": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "datetimeFormat": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "displayFormat": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "number",
+                                "databar",
+                                "text",
+                                "link",
+                                "qr",
+                                null
+                              ]
+                            },
+                            "databarColor": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "databarConditionalColors": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "enabled": {
+                                  "type": "boolean"
+                                },
+                                "threshold": {
+                                  "type": "number"
+                                },
+                                "positiveColor": {
+                                  "type": "string"
+                                },
+                                "negativeColor": {
+                                  "type": "string"
+                                },
+                                "useGradient": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "enabled",
+                                "threshold",
+                                "positiveColor",
+                                "negativeColor"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "decimalPlaces",
+                            "numberFormat",
+                            "unitLabel",
+                            "unitPosition",
+                            "roundingType",
+                            "dateFormat",
+                            "datetimeFormat"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "grid": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "labelShort": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "textAlign": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "left",
+                                "center",
+                                "right",
+                                null
+                              ]
+                            },
+                            "cellWidth": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "cellWrap": {
+                              "type": "boolean"
+                            },
+                            "cellSticky": {
+                              "type": "boolean"
+                            },
+                            "summaryAggregation": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "sum",
+                                "avg",
+                                "min",
+                                "max",
+                                "count_filled",
+                                "count_empty",
+                                "count_unique",
+                                null
+                              ]
+                            }
+                          },
+                          "required": [
+                            "labelShort",
+                            "textAlign",
+                            "cellWidth",
+                            "cellWrap",
+                            "cellSticky",
+                            "summaryAggregation"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "files": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "allowImage": {
+                              "type": "boolean"
+                            },
+                            "allowDelete": {
+                              "type": "boolean"
+                            },
+                            "limitQuantity": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "limitSize": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "allowImage",
+                            "allowDelete",
+                            "limitQuantity",
+                            "limitSize"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "filters": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "multipleSelections": {
+                              "type": "boolean"
+                            },
+                            "noBlankChoice": {
+                              "type": "boolean"
+                            },
+                            "searchType": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "partial",
+                                "exact",
+                                "prefix",
+                                "suffix",
+                                null
+                              ]
+                            },
+                            "fullTextType": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "checkFilterType": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "on_only",
+                                "off_only",
+                                "both",
+                                null
+                              ]
+                            },
+                            "dateFilterMode": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "default",
+                                "range",
+                                "relative",
+                                null
+                              ]
+                            },
+                            "dateFilterMinSpan": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "dateFilterMaxSpan": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "dateFilterFy": {
+                              "type": "boolean"
+                            },
+                            "dateFilterHalf": {
+                              "type": "boolean"
+                            },
+                            "dateFilterQuarter": {
+                              "type": "boolean"
+                            },
+                            "dateFilterMonth": {
+                              "type": "boolean"
+                            },
+                            "numFilterMin": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "numFilterMax": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "numFilterStep": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "multipleSelections",
+                            "noBlankChoice",
+                            "searchType",
+                            "fullTextType",
+                            "checkFilterType",
+                            "dateFilterMode",
+                            "dateFilterMinSpan",
+                            "dateFilterMaxSpan",
+                            "dateFilterFy",
+                            "dateFilterHalf",
+                            "dateFilterQuarter",
+                            "dateFilterMonth",
+                            "numFilterMin",
+                            "numFilterMax",
+                            "numFilterStep"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "other": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "anchorNewTab": {
+                              "type": "boolean"
+                            },
+                            "anchorFormat": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "linkEnabled": {
+                              "type": "boolean"
+                            },
+                            "importKey": {
+                              "type": "boolean"
+                            },
+                            "variableName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "anchorNewTab",
+                            "anchorFormat",
+                            "linkEnabled",
+                            "importKey",
+                            "variableName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "inputs",
+                        "validations",
+                        "formats",
+                        "grid",
+                        "files",
+                        "filters",
+                        "other"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "columnId",
+                    "displayName",
+                    "columnType",
+                    "isRequired",
+                    "isReadOnly",
+                    "isArchived",
+                    "gridOrder",
+                    "gridVisible",
+                    "rowEditOrder",
+                    "rowEditVisible",
+                    "filterOrder",
+                    "filterVisible",
+                    "relationOrder",
+                    "relationVisible",
+                    "historyOrder",
+                    "historyVisible",
+                    "optionSource",
+                    "referenceTableId",
+                    "referenceColumnId",
+                    "selectOptions",
+                    "rollupConfig",
+                    "calculationConfig",
+                    "settings"
+                  ],
+                  "additionalProperties": false
                 },
                 "description": "Column definitions"
               }
@@ -1035,7 +1284,8 @@
               "required": [
                 "name",
                 "type"
-              ]
+              ],
+              "additionalProperties": false
             },
             "minItems": 1,
             "description": "Array of column definitions for bulk creation"
@@ -1166,7 +1416,119 @@
             "type": "array",
             "items": {
               "type": "object",
-              "additionalProperties": {}
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "columnType": {
+                  "type": "string"
+                },
+                "gridVisible": {
+                  "type": "boolean"
+                },
+                "rowEditVisible": {
+                  "type": "boolean"
+                },
+                "filterVisible": {
+                  "type": "boolean"
+                },
+                "relationVisible": {
+                  "type": "boolean"
+                },
+                "historyVisible": {
+                  "type": "boolean"
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "isRequired": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "required": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "isReadOnly": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "maxLength": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
             },
             "description": "Array of column definition updates"
           },
@@ -1191,7 +1553,14 @@
             "description": "Row ID"
           },
           "displayOrder": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
             "description": "Display order"
           },
           "version": {
@@ -1614,6 +1983,10 @@
                 "type": "number",
                 "description": "Rows per page"
               },
+              "total": {
+                "type": "number",
+                "description": "Total rows matching the filters"
+              },
               "hasMore": {
                 "type": "boolean",
                 "description": "Whether more rows are available"
@@ -1736,6 +2109,10 @@
                     ]
                   },
                   "description": "Array of cell updates for this row"
+                },
+                "version": {
+                  "type": "integer",
+                  "description": "Optimistic lock: current row version. If stale, the update is rejected with 409."
                 }
               },
               "required": [
@@ -1772,7 +2149,7 @@
           },
           "history": {
             "type": "boolean",
-            "description": "Set false to skip row history recording for this request (default: true). Only effective for the table owner; ignored for other users."
+            "description": "Set false to skip row history recording for this request (default: true)."
           }
         },
         "additionalProperties": false
@@ -1807,7 +2184,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -1919,7 +2295,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -2005,7 +2380,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -2062,7 +2436,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "requestBody": {
           "content": {
             "application/json": {
@@ -2072,6 +2445,11 @@
                   "contentId": {
                     "type": "string",
                     "description": "既存コンテンツID（省略で新規作成）"
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "既存画面settings更新時の現在version"
                   },
                   "contentType": {
                     "type": "string",
@@ -2343,10 +2721,6 @@
                   "category": {
                     "type": "string",
                     "description": "カテゴリキー（例: technology, lifestyle）"
-                  },
-                  "sources": {
-                    "type": "string",
-                    "description": "参考文献"
                   },
                   "descriptionExpanded": {
                     "type": "boolean",
@@ -2803,7 +3177,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "responses": {
           "200": {
             "description": "Tenant details",
@@ -2839,7 +3212,6 @@
         "summary": "Exchange a CLI authorization code for a session",
         "description": "Exchange a valid short-lived authorization code for a CLI session. The response includes the authenticated user and active tenant.",
         "security": [],
-        "auth": "none",
         "requestBody": {
           "content": {
             "application/json": {
@@ -2939,7 +3311,6 @@
             "SessionAuth": []
           }
         ],
-        "auth": "required-session",
         "parameters": [
           {
             "schema": {
@@ -2984,7 +3355,6 @@
             "SessionAuth": []
           }
         ],
-        "auth": "required-session",
         "parameters": [
           {
             "schema": {
@@ -3051,7 +3421,6 @@
             "SessionAuth": []
           }
         ],
-        "auth": "required-session",
         "parameters": [
           {
             "schema": {
@@ -3120,7 +3489,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "optional",
         "parameters": [
           {
             "schema": {
@@ -3241,11 +3609,11 @@
           {
             "schema": {
               "type": "string",
-              "description": "Page number (starting from 1)"
+              "description": "Cursor returned by the previous list response"
             },
             "required": false,
-            "description": "Page number (starting from 1)",
-            "name": "page",
+            "description": "Cursor returned by the previous list response",
+            "name": "cursor",
             "in": "query"
           },
           {
@@ -3367,6 +3735,96 @@
           {
             "schema": {
               "type": "string",
+              "description": "Creation date filter"
+            },
+            "required": false,
+            "description": "Creation date filter",
+            "name": "createdAt",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Date filter field"
+            },
+            "required": false,
+            "description": "Date filter field",
+            "name": "dateType",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Hidden content state filter"
+            },
+            "required": false,
+            "description": "Hidden content state filter",
+            "name": "hiddenState",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Include calendar metadata"
+            },
+            "required": false,
+            "description": "Include calendar metadata",
+            "name": "includeCalendarMeta",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Include draft content"
+            },
+            "required": false,
+            "description": "Include draft content",
+            "name": "includeDrafts",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Locale for localized content fields"
+            },
+            "required": false,
+            "description": "Locale for localized content fields",
+            "name": "locale",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "List only hidden content"
+            },
+            "required": false,
+            "description": "List only hidden content",
+            "name": "onlyHidden",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Publication status filter"
+            },
+            "required": false,
+            "description": "Publication status filter",
+            "name": "publishStatus",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Stable ordering seed. Used by sort=random, and by sort=recommend_score with order=desc (score-weighted random). Without a seed, recommend_score is a plain score ordering."
+            },
+            "required": false,
+            "description": "Stable ordering seed. Used by sort=random, and by sort=recommend_score with order=desc (score-weighted random). Without a seed, recommend_score is a plain score ordering.",
+            "name": "randomSeed",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
               "description": "Filter to tables available as data sources (readable and derivable)"
             },
             "required": false,
@@ -3387,46 +3845,405 @@
                       "type": "string",
                       "enum": [
                         "success"
-                      ],
-                      "description": "Result status (success or error)"
+                      ]
                     },
                     "data": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/ContentListItem"
-                      },
-                      "description": "Array of content items"
+                        "type": "object",
+                        "properties": {
+                          "contentId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "contentType": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "documentType": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "tableType": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "folderType": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "icon": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "emoji"
+                                    ]
+                                  },
+                                  "emoji": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "emoji"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "image"
+                                    ]
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "url"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "category": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "key": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "emoji": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "color": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "categoryName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "categoryEmoji": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "creator": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "displayName": {
+                                "type": "string"
+                              },
+                              "image": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "avatarUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "calendarMeta": {
+                            "type": "object",
+                            "properties": {
+                              "hasDateColumns": {
+                                "type": "boolean"
+                              },
+                              "defaultStartColumnId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "defaultEndColumnId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "firstDateColumnId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "hasDateColumns",
+                              "defaultStartColumnId",
+                              "defaultEndColumnId",
+                              "firstDateColumnId"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "createdBy": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "updatedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "scope": {
+                            "type": "string"
+                          },
+                          "visibility": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "stats": {
+                            "type": "object",
+                            "properties": {
+                              "viewCount": {
+                                "type": "number"
+                              },
+                              "likeCount": {
+                                "type": "number"
+                              },
+                              "commentCount": {
+                                "type": "number"
+                              },
+                              "repostCount": {
+                                "type": "number"
+                              },
+                              "bookmarkCount": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "viewCount",
+                              "likeCount",
+                              "commentCount"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "parentContentId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "isBookmarked": {
+                            "type": "boolean"
+                          },
+                          "isPinned": {
+                            "type": "boolean"
+                          },
+                          "isLiked": {
+                            "type": "boolean"
+                          },
+                          "isReposted": {
+                            "type": "boolean"
+                          },
+                          "isArchived": {
+                            "type": "boolean"
+                          },
+                          "isSuspended": {
+                            "type": "boolean"
+                          },
+                          "expiresAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "thumbnailUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "bookmarkId": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "contentId",
+                          "title",
+                          "contentType",
+                          "label",
+                          "documentType",
+                          "tableType",
+                          "folderType",
+                          "icon",
+                          "category",
+                          "categoryName",
+                          "categoryEmoji",
+                          "creator",
+                          "createdBy",
+                          "createdAt",
+                          "updatedAt",
+                          "scope",
+                          "stats",
+                          "parentContentId",
+                          "expiresAt",
+                          "thumbnailUrl"
+                        ],
+                        "additionalProperties": false
+                      }
                     },
                     "pagination": {
                       "type": "object",
                       "properties": {
-                        "offset": {
-                          "type": "number",
-                          "description": "Current offset position"
-                        },
-                        "limit": {
-                          "type": "number",
-                          "description": "Maximum number of items per page"
-                        },
-                        "total": {
-                          "type": "number",
-                          "description": "Total number of matching items"
-                        },
-                        "hasMore": {
-                          "type": "boolean",
-                          "description": "Whether more items are available"
+                        "nextCursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         }
                       },
                       "required": [
-                        "offset",
-                        "limit",
-                        "total",
-                        "hasMore"
+                        "nextCursor"
                       ],
-                      "description": "Pagination metadata"
+                      "additionalProperties": false
                     },
                     "meta": {
-                      "description": "Additional metadata"
+                      "type": "object",
+                      "properties": {
+                        "filters": {
+                          "type": "object",
+                          "properties": {
+                            "scope": {
+                              "type": "string"
+                            },
+                            "onlyHidden": {
+                              "type": "boolean"
+                            },
+                            "derivable": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "requiresAuth": {
+                          "type": "boolean"
+                        },
+                        "bookmarked": {
+                          "type": "boolean"
+                        },
+                        "scope": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -3507,182 +4324,11 @@
               }
             }
           }
-        }
+        },
+        "operationId": "listContents"
       }
     },
     "/api/v1/contents/{contentId}/extensions": {
-      "post": {
-        "tags": [
-          "Contents - Extensions"
-        ],
-        "summary": "Create extension",
-        "description": "Create a style or script (owner only). The retired custom_process type is rejected with HTTP 400.",
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ],
-        "auth": "required",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "description": "Content ID"
-            },
-            "required": true,
-            "description": "Content ID",
-            "name": "contentId",
-            "in": "path"
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateExtensionRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ExtensionResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid input. The custom_process type has been retired; use workflows.",
-            "content": {
-              "application/problem+json": {
-                "examples": {
-                  "invalidInput": {
-                    "summary": "バリデーションエラー",
-                    "value": {
-                      "code": "INVALID_INPUT",
-                      "type": "https://memoreru.com/problems/invalid-input",
-                      "title": "Invalid Input",
-                      "status": 400,
-                      "detail": "custom_process は廃止済みです。ワークフローを使ってください。",
-                      "instance": "/api/v1/contents/{contentId}/extensions"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Authentication required",
-            "content": {
-              "application/problem+json": {
-                "examples": {
-                  "apiKeyMissing": {
-                    "summary": "APIキー未設定",
-                    "value": {
-                      "code": "API_KEY_REQUIRED",
-                      "type": "https://memoreru.com/problems/api-key-required",
-                      "title": "Unauthorized",
-                      "status": 401,
-                      "detail": "APIキーまたはセッション認証が必要です",
-                      "instance": "/api/v1/contents/{content_id}/extensions"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/problem+json": {
-                "examples": {
-                  "ownerOnly": {
-                    "summary": "書き込み権限なし",
-                    "value": {
-                      "code": "WRITE_PERMISSION_DENIED",
-                      "type": "https://memoreru.com/problems/write-permission-denied",
-                      "title": "Forbidden",
-                      "status": 403,
-                      "detail": "コンテンツへの書き込み権限がありません",
-                      "instance": "/api/v1/contents/{content_id}/extensions"
-                    }
-                  },
-                  "quotaExceeded": {
-                    "summary": "プラン制限超過",
-                    "value": {
-                      "code": "QUOTA_EXCEEDED",
-                      "type": "https://memoreru.com/problems/quota-exceeded",
-                      "title": "Plan Limit Exceeded",
-                      "status": 403,
-                      "detail": "拡張設定の上限に達しました",
-                      "instance": "/api/v1/contents/{content_id}/extensions"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/problem+json": {
-                "examples": {
-                  "contentNotFound": {
-                    "summary": "コンテンツが見つからない",
-                    "value": {
-                      "code": "NOT_FOUND",
-                      "type": "https://memoreru.com/problems/not-found",
-                      "title": "Not Found",
-                      "status": 404,
-                      "detail": "コンテンツが見つかりません",
-                      "instance": "/api/v1/contents/{content_id}/extensions"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/problem+json": {
-                "examples": {
-                  "serverError": {
-                    "summary": "サーバーエラー",
-                    "value": {
-                      "code": "INTERNAL_ERROR",
-                      "type": "https://memoreru.com/problems/internal-error",
-                      "title": "Internal Server Error",
-                      "status": 500,
-                      "detail": "サーバーエラーが発生しました",
-                      "instance": "/api/v1/contents/{content_id}/extensions"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
       "get": {
         "tags": [
           "Contents - Extensions"
@@ -3694,7 +4340,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -3878,7 +4523,181 @@
               }
             }
           }
-        }
+        },
+        "operationId": "listContentExtensions"
+      },
+      "post": {
+        "tags": [
+          "Contents - Extensions"
+        ],
+        "summary": "Create extension",
+        "description": "Create a style or script (owner only). The retired custom_process type is rejected with HTTP 400.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Content ID"
+            },
+            "required": true,
+            "description": "Content ID",
+            "name": "contentId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateExtensionRequest"
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtensionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. The custom_process type has been retired; use workflows.",
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "invalidInput": {
+                    "summary": "バリデーションエラー",
+                    "value": {
+                      "code": "INVALID_INPUT",
+                      "type": "https://memoreru.com/problems/invalid-input",
+                      "title": "Invalid Input",
+                      "status": 400,
+                      "detail": "custom_process は廃止済みです。ワークフローを使ってください。",
+                      "instance": "/api/v1/contents/{contentId}/extensions"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "apiKeyMissing": {
+                    "summary": "APIキー未設定",
+                    "value": {
+                      "code": "API_KEY_REQUIRED",
+                      "type": "https://memoreru.com/problems/api-key-required",
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "APIキーまたはセッション認証が必要です",
+                      "instance": "/api/v1/contents/{content_id}/extensions"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "ownerOnly": {
+                    "summary": "書き込み権限なし",
+                    "value": {
+                      "code": "WRITE_PERMISSION_DENIED",
+                      "type": "https://memoreru.com/problems/write-permission-denied",
+                      "title": "Forbidden",
+                      "status": 403,
+                      "detail": "コンテンツへの書き込み権限がありません",
+                      "instance": "/api/v1/contents/{content_id}/extensions"
+                    }
+                  },
+                  "quotaExceeded": {
+                    "summary": "プラン制限超過",
+                    "value": {
+                      "code": "QUOTA_EXCEEDED",
+                      "type": "https://memoreru.com/problems/quota-exceeded",
+                      "title": "Plan Limit Exceeded",
+                      "status": 403,
+                      "detail": "拡張設定の上限に達しました",
+                      "instance": "/api/v1/contents/{content_id}/extensions"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "contentNotFound": {
+                    "summary": "コンテンツが見つからない",
+                    "value": {
+                      "code": "NOT_FOUND",
+                      "type": "https://memoreru.com/problems/not-found",
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "コンテンツが見つかりません",
+                      "instance": "/api/v1/contents/{content_id}/extensions"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "serverError": {
+                    "summary": "サーバーエラー",
+                    "value": {
+                      "code": "INTERNAL_ERROR",
+                      "type": "https://memoreru.com/problems/internal-error",
+                      "title": "Internal Server Error",
+                      "status": 500,
+                      "detail": "サーバーエラーが発生しました",
+                      "instance": "/api/v1/contents/{content_id}/extensions"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "createContentExtension"
       }
     },
     "/api/v1/contents/{contentId}/extensions/{extensionId}": {
@@ -3893,7 +4712,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -3923,7 +4741,8 @@
                 "$ref": "#/components/schemas/UpdateExtensionRequest"
               }
             }
-          }
+          },
+          "required": false
         },
         "responses": {
           "200": {
@@ -4084,7 +4903,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "updateContentExtension"
       },
       "delete": {
         "tags": [
@@ -4097,7 +4917,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -4291,7 +5110,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "deleteContentExtension"
       }
     },
     "/api/v1/contents/tables/{contentId}/columns": {
@@ -4307,7 +5127,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "optional",
         "parameters": [
           {
             "schema": {
@@ -4332,7 +5151,7 @@
             }
           },
           "400": {
-            "description": "Invalid input",
+            "description": "Invalid input. Unknown request fields are rejected.",
             "content": {
               "application/problem+json": {
                 "examples": {
@@ -4468,7 +5287,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "listTableColumns"
       },
       "post": {
         "tags": [
@@ -4481,7 +5301,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -4558,7 +5377,7 @@
             }
           },
           "400": {
-            "description": "Invalid input",
+            "description": "Invalid input. Unknown request fields are rejected.",
             "content": {
               "application/problem+json": {
                 "examples": {
@@ -4694,7 +5513,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "createTableColumn"
       },
       "patch": {
         "tags": [
@@ -4707,7 +5527,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -4775,7 +5594,7 @@
             }
           },
           "400": {
-            "description": "Invalid input",
+            "description": "Invalid input. Unknown request fields are rejected.",
             "content": {
               "application/problem+json": {
                 "examples": {
@@ -4911,7 +5730,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "updateTableColumns"
       },
       "delete": {
         "tags": [
@@ -4924,7 +5744,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -4949,7 +5768,7 @@
             }
           },
           "400": {
-            "description": "Invalid input",
+            "description": "Invalid input. Unknown request fields are rejected.",
             "content": {
               "application/problem+json": {
                 "examples": {
@@ -5085,7 +5904,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "deleteTableColumns"
       }
     },
     "/api/v1/contents/tables/{contentId}/rows": {
@@ -5101,7 +5921,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "optional",
         "parameters": [
           {
             "schema": {
@@ -5389,7 +6208,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "listTableRows"
       },
       "post": {
         "tags": [
@@ -5402,7 +6222,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -5584,7 +6403,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "createTableRow"
       },
       "patch": {
         "tags": [
@@ -5597,7 +6417,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -5810,7 +6629,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "updateTableRows"
       },
       "delete": {
         "tags": [
@@ -5823,7 +6643,6 @@
             "BearerAuth": []
           }
         ],
-        "auth": "required",
         "parameters": [
           {
             "schema": {
@@ -6005,7 +6824,8 @@
               }
             }
           }
-        }
+        },
+        "operationId": "deleteTableRows"
       }
     }
   }

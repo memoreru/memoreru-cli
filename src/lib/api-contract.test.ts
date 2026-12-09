@@ -42,6 +42,15 @@ test('public-api-contract-senders-use-declared-request-keys', async () => {
     if (url.pathname.endsWith('/tables/table/rows') && init?.method === 'GET') {
       return Response.json({ data: { rows: [] }, pagination: { limit: 500, hasMore: false, nextCursor: null } });
     }
+    if (url.pathname === '/api/v1/contents' && init?.method === 'GET') {
+      return Response.json({
+        data: [],
+        pagination: {
+          hasMore: !url.searchParams.has('cursor'),
+          nextCursor: url.searchParams.has('cursor') ? null : 'contents-cursor-2',
+        },
+      });
+    }
     return Response.json({ data: { contentId: 'content', created: false } });
   }) as typeof fetch;
 
@@ -101,7 +110,9 @@ test('public-api-contract-senders-use-declared-request-keys', async () => {
   const children = calls.find(item => item.url.pathname === '/api/v1/contents');
   assert.deepEqual([...children!.url.searchParams.keys()], ['parentContentId', 'limit']);
   const root = calls.filter(item => item.url.pathname === '/api/v1/contents').at(-1);
-  assert.deepEqual([...root!.url.searchParams.keys()], ['scope', 'limit', 'createdByMe']);
+  assert.deepEqual([...root!.url.searchParams.keys()], ['scope', 'createdByMe', 'limit', 'cursor']);
+  assert.equal(calls.filter(item => item.url.pathname === '/api/v1/contents').length, 4);
+  assert.equal(calls.filter(item => item.url.pathname === '/api/v1/contents').some(item => item.url.searchParams.get('cursor') === 'contents-cursor-2'), true);
   const rows = calls.find(item => item.url.pathname === '/api/v1/contents/tables/table/rows' && item.method === 'GET');
   assert.deepEqual([...rows!.url.searchParams.keys()], ['limit']);
   assert.equal(rows!.url.searchParams.has('page'), false);
@@ -126,7 +137,7 @@ test('public-api-contract-senders-use-declared-request-keys', async () => {
     return undefined;
   };
   const apiCalls = calls.filter(call => call.url.pathname !== '/api/images/image.png');
-  assert.equal(apiCalls.length, 20, 'expected every JSON API sender including direct command senders');
+  assert.equal(apiCalls.length, 22, 'expected every JSON API sender including direct command senders');
   const assertMatchesContract = (call: typeof calls[number]) => {
     const operation = operationFor(call);
     assert.ok(operation, `no OpenAPI operation for ${call.method} ${call.url.pathname}`);
@@ -211,7 +222,7 @@ test('upsert sender key contract matches declared schema keys and filters unknow
     'contentId', 'contentType', 'title', 'scope', 'body', 'images', 'csvData', 'columnIds',
     'columnTypes', 'columnSettings', 'deleteColumnIds', 'rowIds', 'rowVersions', 'matchColumn',
     'settings', 'description', 'descriptionExpanded', 'category', 'label', 'tags', 'slug',
-    'thumbnail', 'icon', 'datetime', 'location', 'persons', 'sources', 'language', 'systemType',
+    'thumbnail', 'icon', 'datetime', 'location', 'persons', 'language', 'systemType',
     'customOrder', 'teamId', 'parentContentId', 'templateGroupTenantId', 'templateGroupId',
     'publishStatus', 'scheduledAt', 'expiresAt', 'isSuspended', 'isArchived', 'discovery',
     'accessLevel', 'canEmbed', 'canAiCrawl', 'hasPassword', 'isPinned', 'isLocked', 'autoSummary',
